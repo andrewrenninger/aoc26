@@ -28,6 +28,7 @@ void solve(){
     string line;
     getline(cin, line);
     string d = "roygbv";
+    // START part 2
     string dd= "rvbgyo";
     map <int,int> m;
     fo(i,d.size()){
@@ -43,6 +44,7 @@ void solve(){
             line[x++]=dd[i];
         }
     }
+    // END PART 2 
     vector<vector<int>> b;
     // 6 1 2 3 4 5
     // 5 6 1 2 3 4
