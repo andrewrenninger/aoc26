@@ -25,16 +25,35 @@ typedef string str;
 #define CLRS() cin.ignore(INT_MAX,'\n')
 
 void solve(){
-    
+   string line;
+   map<int,int> m;
+   while (std::getline(std::cin, line) && !line.empty()) {
+        int i = std::stoi(line);
+        m[i]++;
+   }
+
+   // for part 1
+   //    priority_queue<pair<int,int>, vector<pair<int,int>>, less<pair<int,int>>> pqpi;
+    // for part 2
+   priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pqpi;
+
+   for(const auto& [num,freq] : m){
+       pair<int,int> p = {freq,num};
+       
+       pqpi.push(p);
+   }
+
+   ll a=1;
+   fo(i,3){
+        a *= pqpi.top().second;
+        pqpi.pop();
+   }
+   cout << a << endl;
 }
 
 int main(){
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    int repeat;
-    cin >> repeat;
-    while(repeat--){
-        solve();
-    }
+    solve(); 
     return 0;
 }
