@@ -24,16 +24,18 @@ typedef string str;
 
 #define CLRS() cin.ignore(INT_MAX,'\n')
 
-void solve(){
-    
+void solve()
+{
 }
 
-int main(){
+int main()
+{
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
     int repeat;
     cin >> repeat;
-    while(repeat--){
+    while (repeat--)
+    {
         solve();
     }
     return 0;
