@@ -24,6 +24,23 @@ typedef string str;
 
 #define CLRS() cin.ignore(INT_MAX,'\n')
 
+int check(vector<string>& grid,int x, int y, int dist){
+    if(x+dist>=(int)grid[0].size()){
+        return 0;
+    }
+
+    if(y+dist>=(int)grid.size()){
+        return 0;
+    }
+
+    if(grid[y][x+dist]!='#' ||
+            grid[y+dist][x]!='#' ||
+            grid[y+dist][x+dist]!='#') {
+        return 0;
+    }
+    return 1;
+}
+
 void solve()
 {
     vector<string> grid;
@@ -35,6 +52,26 @@ void solve()
 
     // basically DFS? iterate through from a starting point and find squares. After finding all squares for a single tree, remove that tree from grid (so it won't count towards squares anymore)
     // we only need to check points towards bottom right corner - as long as we start from top left corner
+    int mx = grid[0].size(), my = grid.size();
+
+    int sc = 0;
+
+    fo(j,my){
+        fo(i, mx){
+            const char& c = grid[j][i];
+            if(c == '#'){
+                for(int k=1;k<min(mx-i,my-j);++k){
+                    if(check(grid,i,j,k)){
+                        ++sc;
+                        grid[j][i]='.';
+                    }
+                }
+            }
+            // cout << i << " " << j << " "<< sc << endl;
+        }
+    }
+
+    cout << sc << endl;
 }
 
 int main()
